@@ -30,6 +30,9 @@ Official website for F1 in Schools team. Built for performance and cinematic vis
 
 - Deployed on Vercel.
 - Main branch triggers production deploy.
+- Team roles are hidden by default. Set the Vercel environment variable
+  `SHOW_TEAM_ROLES=true` and redeploy to show them; set it to `false` or remove
+  it to hide them again.
 
 ## Performance Notes
 

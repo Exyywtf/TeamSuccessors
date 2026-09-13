@@ -16,12 +16,13 @@ import type { TeamMember } from "@/types/content";
 
 interface TeamGridProps {
   members: TeamMember[];
+  showRoles: boolean;
 }
 
-export default function TeamGrid({ members }: TeamGridProps) {
+export default function TeamGrid({ members, showRoles }: TeamGridProps) {
   const openBio = (member: TeamMember) => {
     void openModal("teamBio", {
-      badgeText: member.role,
+      badgeText: showRoles ? member.role : undefined,
       title: member.name,
       body: member.bio,
       listItems: member.achievements,
@@ -63,7 +64,9 @@ export default function TeamGrid({ members }: TeamGridProps) {
             </div>
 
             <div className="flex flex-1 flex-col p-6">
-              <p className="tier-chip mb-3 w-fit">{member.role}</p>
+              {showRoles ? (
+                <p className="tier-chip mb-3 w-fit">{member.role}</p>
+              ) : null}
               <h3 className="font-heading text-xl">{member.name}</h3>
               <EnterpriseBulletList
                 items={member.achievements.slice(0, 3)}

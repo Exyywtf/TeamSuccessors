@@ -2,6 +2,7 @@ import Container from "@/components/layout/Container";
 import Section from "@/components/layout/Section";
 import TeamGrid from "@/components/TeamGrid";
 import { siteContent } from "@/lib/content";
+import { SHOW_TEAM_ROLES } from "@/lib/featureFlags";
 
 import type { Metadata } from "next";
 
@@ -22,7 +23,10 @@ export default function TeamPage() {
       subtitle={siteContent.teamPage.subtitle}
     >
       <Container>
-        <TeamGrid members={siteContent.teamMembers} />
+        <TeamGrid
+          members={siteContent.teamMembers}
+          showRoles={SHOW_TEAM_ROLES}
+        />
       </Container>
     </Section>
   );

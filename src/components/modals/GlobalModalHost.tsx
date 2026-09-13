@@ -19,7 +19,7 @@ const COPY_MODAL_VISIBLE_MS = 2000;
 const COPY_MODAL_OPEN_DELAY_MS = 500;
 
 interface DetailModalPayload {
-  badgeText: string;
+  badgeText?: string;
   title: string;
   body: string;
   ariaLabel: string;
@@ -349,9 +349,11 @@ export default function GlobalModalHost() {
                 >
                   <X size={18} />
                 </button>
-                <p className="tier-chip mb-4 w-fit">
-                  {activeModal.payload.badgeText}
-                </p>
+                {activeModal.payload.badgeText ? (
+                  <p className="tier-chip mb-4 w-fit">
+                    {activeModal.payload.badgeText}
+                  </p>
+                ) : null}
                 <h3 className="font-heading text-2xl">
                   {activeModal.payload.title}
                 </h3>
